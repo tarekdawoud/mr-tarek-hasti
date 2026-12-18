@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12355b">
+<title>حصتي — مستر طارق داود</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://mrtarekdawoud.com/ui.css?v=3">
+<style>
+*{box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#eef2f8;margin:0;color:#1d2a44;-webkit-tap-highlight-color:transparent}
+.top{background:linear-gradient(135deg,#12355b,#1b4d7f);color:#fff;padding:16px 14px;text-align:center}
+.top h1{margin:0;font-size:24px;letter-spacing:1px}
+.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+.wrap{max-width:620px;margin:0 auto;padding:0 10px 40px}
+.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 5px #0001}
+h2{margin:0 0 10px;font-size:17px;color:#12355b}
+input{width:100%;padding:13px;font-size:18px;border:1px solid #c3ccda;border-radius:10px;text-align:center;letter-spacing:4px;background:#f8fafd;font-family:inherit}
+button.main{width:100%;margin-top:10px;padding:13px;font-size:18px;background:#d49a1f;color:#fff;border:0;border-radius:10px;font-weight:bold;font-family:inherit;cursor:pointer}
+.err{color:#c0392b;margin-top:8px;font-size:14px;min-height:18px}
+.small{font-size:13px;color:#66768f}
+</style>
+</head><body>
+<div class="top"><h1>حصتي</h1><p>مستر طارق داود</p></div>
+<div class="wrap">
+  <div class="card">
+    <h2>ادخل كود الطالب</h2>
+    <input id="code" inputmode="numeric" autocomplete="off" placeholder="الكود">
+    <button class="main" onclick="go()">دخول</button>
+    <div class="err" id="err"></div>
+    <div class="small" style="margin-top:4px">كل طالب بيشوف بياناته هو بس.</div>
+    <a href="https://tarekdawoud.github.io/mr-tarek-parents/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px;padding:13px;font-size:17px;background:#1b4d7f;color:#fff;border-radius:10px;font-weight:bold">تطبيق متابعة أولياء الأمور</a>
+    <a href="./teacher.html" style="display:block;text-align:center;text-decoration:none;margin-top:8px;padding:13px;font-size:17px;background:#0F5E59;color:#fff;border-radius:10px;font-weight:bold">دخول المدرّس (لوحة حصتي)</a>
+  </div>
+</div>
+<script>
+(function(){
+  try{ if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(function(rs){ for(var i=0;i<rs.length;i++){ rs[i].unregister(); } }).catch(function(){}); } }catch(e){}
+  try{ if(window.caches && caches.keys){ caches.keys().then(function(ks){ for(var i=0;i<ks.length;i++){ caches.delete(ks[i]); } }).catch(function(){}); } }catch(e){}
+  var q=location.search||''; var m=q.match(/[?&]code=([^&]+)/);
+  if(m){
+    var pre=''; try{ pre=decodeURIComponent(m[1]) }catch(e){ pre=m[1] }
+    pre=pre.replace(/\s/g,'');
+    try{ history.replaceState(null,'',location.pathname) }catch(e){}
+    if(pre){ handoff(pre); return; }
+  }
+})();
+function go(){
+  var el=document.getElementById('err'); el.textContent='';
+  var c=document.getElementById('code').value.replace(/\s/g,'');
+  if(!c){ el.textContent='اكتب الكود'; return; }
+  if(c.length!==8){ el.textContent='الكود ٨ أرقام'; return; }
+  handoff(c);
+}
+function handoff(c){
+  try{ window.name='mtpcode:'+c }catch(e){}
+  location.href='https://mrtarekdawoud.com/student/';
+}
+document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') go() });
+</script>
+<script src="https://mrtarekdawoud.com/ui.js?v=6" defer></script>
+</body></html>
