@@ -34,14 +34,23 @@ button.main{width:100%;margin-top:10px;padding:13px;font-size:18px;background:#d
   try{ if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(function(rs){ for(var i=0;i<rs.length;i++){ rs[i].unregister(); } }).catch(function(){}); } }catch(e){}
   try{ if(window.caches && caches.keys){ caches.keys().then(function(ks){ for(var i=0;i<ks.length;i++){ caches.delete(ks[i]); } }).catch(function(){}); } }catch(e){}
   var q=location.search||''; var m=q.match(/[?&]code=([^&]+)/);
-  if(m){ var pre=''; try{ pre=decodeURIComponent(m[1]) }catch(e){ pre=m[1] } pre=pre.replace(/\s/g,''); if(pre){ location.replace('https://mrtarekdawoud.com/student/?code='+encodeURIComponent(pre)); return; } }
+  if(m){
+    var pre=''; try{ pre=decodeURIComponent(m[1]) }catch(e){ pre=m[1] }
+    pre=pre.replace(/\s/g,'');
+    try{ history.replaceState(null,'',location.pathname) }catch(e){}
+    if(pre){ handoff(pre); return; }
+  }
 })();
 function go(){
   var el=document.getElementById('err'); el.textContent='';
   var c=document.getElementById('code').value.replace(/\s/g,'');
   if(!c){ el.textContent='اكتب الكود'; return; }
   if(c.length!==8){ el.textContent='الكود ٨ أرقام'; return; }
-  location.href='https://mrtarekdawoud.com/student/?code='+encodeURIComponent(c);
+  handoff(c);
+}
+function handoff(c){
+  try{ window.name='mtpcode:'+c }catch(e){}
+  location.href='https://mrtarekdawoud.com/student/';
 }
 document.getElementById('code').addEventListener('keydown',function(e){ if(e.key==='Enter') go() });
 </script>
